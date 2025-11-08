@@ -1,0 +1,26 @@
+# Зависимости
+node_modules
+npm-debug.log
+
+# Переменные окружения
+.env
+.env.*
+
+.git
+.gitignore
+
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+README.md
+*.md
+
+test.js
+coverage
+
+.vscode
+.idea
+*.swp
+
+.DS_Store

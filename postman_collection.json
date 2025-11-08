@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "Booking System API",
+    "description": "Коллекция запросов для системы бронирования мест",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Бронирование места",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": 1,\n  \"user_id\": \"user123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/bookings/reserve",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "bookings", "reserve"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Получить все события",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/events",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "events"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Получить бронирования пользователя",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/bookings/user/user123",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "bookings", "user", "user123"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Повторное бронирование (тест ошибки)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": 1,\n  \"user_id\": \"user123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/bookings/reserve",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "bookings", "reserve"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Несуществующее событие (тест ошибки)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": 99999,\n  \"user_id\": \"user456\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/bookings/reserve",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "bookings", "reserve"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Невалидные данные (тест ошибки)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/bookings/reserve",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "bookings", "reserve"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
